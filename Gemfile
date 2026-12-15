@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-ruby '3.2.2'
+ruby '~> 3.2.2'
 
 gem 'jekyll', '~> 4.4'
 gem 'jekyll-sass-converter', '~> 3.1'
