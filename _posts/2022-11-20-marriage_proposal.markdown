@@ -158,7 +158,7 @@ Thanks for reading, until the next post and as Dr Wallace Breen says in Half-Lif
 
 **PS: Let's see what the future brings.. but for now I guess you are wondering whether my girlfriend said yes or no, so no need to keep you waiting any longer! Enjoy!**
 
-<iframe width="760" height="515" src="https://www.youtube.com/embed/Jgl4zaipy6o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="760" height="515" data-yt-src="https://www.youtube-nocookie.com/embed/Jgl4zaipy6o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 [yourhandinmineband]: https://www.facebook.com/yourhandinmineband/
 [Tin Can Parade]: https://www.youtube.com/watch?v=Jz_Eu_je-S0

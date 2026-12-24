@@ -104,7 +104,7 @@ For more details on installation, usage, licensing, and instructions, refer to t
 <p style="text-align: center;"><strong>Keyholder Vault View</strong></p>
 
 A full demo of the application can be found below.
-<iframe width="760" height="515" src="https://www.youtube.com/embed/ewhvwjyiotU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="760" height="515" data-yt-src="https://www.youtube-nocookie.com/embed/ewhvwjyiotU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
 ## Final Words 💡

@@ -1,0 +1,112 @@
+<p style="text-align:center; margin:0; padding:1em;">
+  <a href="{{ site.baseurl }}/privacy/">Privacy policy</a>
+  {% if site.ga_tracking_id %} | <a href="#" id="cookie-settings">Cookie settings</a>{% endif %}
+</p>
+
+<style>
+  #cookie-banner { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999;
+    background: #fff; color: #222; border-top: 2px solid #222; padding: 1em; text-align: center; }
+  #cookie-banner[hidden] { display: none; }
+  #cookie-banner p { margin: 0 0 .75em; }
+  #cookie-banner a { color: #0645ad; text-decoration: underline; }
+  #cookie-banner button, .video-consent { background: #222; color: #fff; border: 0;
+    border-radius: 3px; padding: .6em 1.4em; margin: .25em; min-width: 9em; cursor: pointer; }
+</style>
+
+{% if site.ga_tracking_id %}
+<div id="cookie-banner" role="region" aria-label="Cookie consent" hidden>
+  <p>May I use Google Analytics cookies to count visits?
+     <a href="{{ site.baseurl }}/privacy/">Details</a></p>
+  <button type="button" data-consent="granted">Accept</button>
+  <button type="button" data-consent="denied">Reject</button>
+</div>
+
+<script>
+(function () {
+  var ID = '{{ site.ga_tracking_id }}';
+  var KEY = 'cookie-consent';
+  var MAX_AGE = 180 * 24 * 60 * 60 * 1000; // ask again after about 6 months
+  var banner = document.getElementById('cookie-banner');
+  var loaded = false;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+
+  // Consent Mode v2: everything denied until the visitor chooses
+  gtag('consent', 'default', {
+    analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+
+  function loadAnalytics() {
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', ID, { allow_google_signals: false });
+  }
+
+  function removeGaCookies() {
+    var host = location.hostname;
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (name.indexOf('_ga') !== 0) return;
+      ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    });
+  }
+
+  function read() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY));
+      return saved && Date.now() - saved.time < MAX_AGE ? saved.choice : null;
+    } catch (e) { return null; }
+  }
+
+  function choose(choice) {
+    try { localStorage.setItem(KEY, JSON.stringify({ choice: choice, time: Date.now() })); } catch (e) {}
+    banner.hidden = true;
+    if (choice === 'granted') { loadAnalytics(); return; }
+    removeGaCookies();
+    if (loaded) location.reload(); // stop the script that is already running
+  }
+
+  banner.addEventListener('click', function (e) {
+    var choice = e.target.getAttribute('data-consent');
+    if (choice) choose(choice);
+  });
+
+  document.getElementById('cookie-settings').addEventListener('click', function (e) {
+    e.preventDefault();
+    banner.hidden = false;
+  });
+
+  var current = read();
+  if (current === 'granted') loadAnalytics();
+  else if (current === 'denied') removeGaCookies();
+  else { removeGaCookies(); banner.hidden = false; }
+})();
+</script>
+{% endif %}
+
+<script>
+// YouTube videos load only when the visitor asks for them
+Array.prototype.forEach.call(document.querySelectorAll('iframe[data-yt-src]'), function (frame) {
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'video-consent';
+  button.textContent = 'Load video from YouTube (shares data with Google)';
+  frame.style.display = 'none';
+  frame.parentNode.insertBefore(button, frame);
+  button.addEventListener('click', function () {
+    frame.src = frame.getAttribute('data-yt-src');
+    frame.style.display = '';
+    button.parentNode.removeChild(button);
+  });
+});
+</script>
